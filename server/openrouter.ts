@@ -21,7 +21,7 @@ import { AIError, type AIErrorCode } from './errors.ts';
 import { Semaphore, SemaphoreFullError, SemaphoreTimeoutError } from './semaphore.ts';
 
 export const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
-export const OPENROUTER_DEFAULT_MODEL = 'minimax/minimax-m3.1-flash:free';
+export const OPENROUTER_DEFAULT_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b:free';
 
 export interface OpenRouterConfig {
   apiKey: string;

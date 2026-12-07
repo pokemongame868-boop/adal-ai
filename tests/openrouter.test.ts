@@ -44,7 +44,7 @@ test('config: OPENROUTER_API_KEY enables OpenRouter with MiniMax M3.1 Flash (fre
   const c = readOpenRouterConfig({ OPENROUTER_API_KEY: 'sk-or-x' });
   assert.ok(c);
   assert.equal(c.baseUrl, 'https://openrouter.ai/api/v1');
-  assert.equal(c.model, 'minimax/minimax-m3.1-flash:free');
+  assert.equal(c.model, 'nvidia/nemotron-3-ultra-550b-a55b:free');
   assert.equal(readOpenRouterConfig({ OPENROUTER_API_KEY: '' }), null);
   assert.equal(readOpenRouterConfig({}), null);
   const ai = readAIConfig({ OPENROUTER_API_KEY: 'sk-or-x', AIHUBMIX_ACCESS_KEY: 'k', AIHUBMIX_MODEL: 'm' });
@@ -58,7 +58,7 @@ test('ask(): official SDK hits {base}/chat/completions with Bearer key and model
   assert.equal(await client.ask('Привет'), 'Ответ');
   assert.equal(calls[0].url, 'https://openrouter.ai/api/v1/chat/completions');
   assert.equal(calls[0].headers.get('authorization'), 'Bearer sk-or-test');
-  assert.equal(calls[0].body.model, 'minimax/minimax-m3.1-flash:free');
+  assert.equal(calls[0].body.model, 'nvidia/nemotron-3-ultra-550b-a55b:free');
   assert.equal(calls[0].body.tools, undefined);
   assert.equal(calls[0].body.response_format, undefined);
 });
