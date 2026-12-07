@@ -9,7 +9,7 @@ export default async function handler(req: { method?: string; body?: { messages?
       method: 'POST',
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        model: process.env.OPENROUTER_MODEL || 'minimax/minimax-m3.1-flash:free',
+        model: process.env.OPENROUTER_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b:free',
         messages,
         max_tokens: Number(process.env.OPENROUTER_MAX_TOKENS || 3000),
         temperature: Number(process.env.OPENROUTER_TEMPERATURE || 0.4),
